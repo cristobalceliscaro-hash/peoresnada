@@ -1,0 +1,38 @@
+
+.btn-eliminar {
+  --background: #000000;   
+  --border-radius: 8px;    
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.icono-tacho {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icono-tacho svg {
+  width: 22px;
+  height: 22px;
+  fill: #ffffff; /* Tacho blanco */
+}
+
+
+.titulo-seccion {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 1.3rem;
+  padding-left: 5px;
+}
+
+.sin-datos {
+  text-align: center;
+  margin-bottom: 20px;
+  font-style: italic;
+  color: #666;
+}

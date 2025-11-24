@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/listado"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form [formGroup]="form">
+
+    <!-- TÍTULO -->
+    <ion-item>
+      <ion-label position="stacked">Título</ion-label>
+      <ion-input
+        formControlName="titulo"
+        [placeholder]="placeholderTitulo">
+      </ion-input>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="form.get('titulo')?.touched && form.get('titulo')?.invalid">
+      <small>* El título debe tener al menos 5 caracteres.</small>
+    </ion-text>
+
+    <!-- DESCRIPCIÓN -->
+    <ion-item class="ion-margin-top">
+      <ion-label position="stacked">Descripción</ion-label>
+      <ion-textarea
+        formControlName="descripcion"
+        autoGrow="true"
+        placeholder="Describe lo ocurrido...">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="form.get('descripcion')?.touched && form.get('descripcion')?.invalid">
+      <small>* La descripción debe tener al menos 20 caracteres.</small>
+    </ion-text>
+
+    <!-- FOTOGRAFÍA -->
+    <ion-item class="ion-margin-top">
+      <ion-label>Fotografía</ion-label>
+    </ion-item>
+
+    <div class="ion-text-center ion-padding">
+
+      <!-- BOTÓN PARA TOMAR FOTO -->
+      <ion-button color="primary" (click)="tomarFoto()">
+        <ion-icon name="camera" slot="start"></ion-icon>
+        Tomar foto
+      </ion-button>
+
+      <!-- BOTÓN PARA GALERÍA -->
+      <ion-button color="secondary" (click)="seleccionarGaleria()">
+        <ion-icon name="image" slot="start"></ion-icon>
+        Galería
+      </ion-button>
+
+    </div>
+
+    <!-- IMAGEN PREVISUALIZADA -->
+    <div class="ion-text-center" *ngIf="foto">
+      <ion-img 
+        [src]="foto"
+        style="width: 220px; margin: auto; border-radius: 10px;">
+      </ion-img>
+    </div>
+
+    <!-- GUARDAR -->
+    <ion-button
+      expand="block"
+      class="ion-margin-top"
+      color="success"
+      [disabled]="form.invalid || !foto"
+      (click)="guardar()">
+
+      Guardar publicación
+    </ion-button>
+
+  </form>
+
+</ion-content>

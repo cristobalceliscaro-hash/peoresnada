@@ -1,13 +1,8 @@
 import { Routes } from '@angular/router';
+import { ListadoPage } from './pages/listado/listado.page';
 
 export const routes: Routes = [
-  {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
-  },
-  {
-    path: '',
-    redirectTo: 'home',
-    pathMatch: 'full',
-  },
+  { path: '', redirectTo: 'listado', pathMatch: 'full' },
+  { path: 'listado', loadComponent: () => import('./pages/listado/listado.page').then(m => m.ListadoPage) },
+  { path: 'crear', loadComponent: () => import('./pages/crear/crear.page').then(m => m.CrearPage) }
 ];

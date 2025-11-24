@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis Publicaciones</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/crear']" [queryParams]="{ tipo: 'mascota' }">
+        Mascota
+      </ion-button>
+
+      <ion-button [routerLink]="['/crear']" [queryParams]="{ tipo: 'documento' }">
+        Documento
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- SECCIÓN MASCOTAS -->
+  <h2 class="titulo-seccion">🐾 Mascotas Perdidas</h2>
+
+  <ion-list *ngIf="mascotas.length > 0; else noMascotas">
+
+    <ion-item *ngFor="let pub of mascotas">
+
+      <ion-thumbnail slot="start">
+        <ion-img [src]="pub.imagen"></ion-img>
+      </ion-thumbnail>
+
+      <ion-label>
+        <h2>{{ pub.titulo }}</h2>
+        <p>{{ pub.fecha | formatoFecha }}</p>
+      </ion-label>
+
+      <ion-button fill="solid" color="dark" class="btn-eliminar" (click)="confirmarEliminar(pub.id)">
+        <div class="icono-tacho">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M3 6h18v2H3V6zm2 3h14v13H5V9zm3 2v9h2v-9H8zm4 0v9h2v-9h-2zm4 0v9h2v-9h-2z"/>
+          </svg>
+        </div>
+      </ion-button>
+
+    </ion-item>
+
+  </ion-list>
+
+  <ng-template #noMascotas>
+    <p class="sin-datos">No hay mascotas perdidas.</p>
+  </ng-template>
+
+  <!-- SECCIÓN DOCUMENTOS -->
+  <h2 class="titulo-seccion">📄 Documentos Perdidos</h2>
+
+  <ion-list *ngIf="documentos.length > 0; else noDocumentos">
+
+    <ion-item *ngFor="let pub of documentos">
+
+      <ion-thumbnail slot="start">
+        <ion-img [src]="pub.imagen"></ion-img>
+      </ion-thumbnail>
+
+      <ion-label>
+        <h2>{{ pub.titulo }}</h2>
+        <p>{{ pub.fecha | formatoFecha }}</p>
+      </ion-label>
+
+      <ion-button fill="solid" color="dark" class="btn-eliminar" (click)="confirmarEliminar(pub.id)">
+        <div class="icono-tacho">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M3 6h18v2H3V6zm2 3h14v13H5V9zm3 2v9h2v-9H8zm4 0v9h2v-9h-2zm4 0v9h2v-9h-2z"/>
+          </svg>
+        </div>
+      </ion-button>
+
+    </ion-item>
+
+  </ion-list>
+
+  <ng-template #noDocumentos>
+    <p class="sin-datos">No hay documentos perdidos.</p>
+  </ng-template>
+
+</ion-content>
